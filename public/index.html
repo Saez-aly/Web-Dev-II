@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aura | Focus & Reflection</title>
+    
+    <!--/////////////////////////////////////////////////////////////////////-->
+    <!--////////////          EXTERNAL LIBRARIES                     ////////-->
+    <!--/////////////////////////////////////////////////////////////////////-->
+    <!-- Tailwind CSS = this is a great styling class and made formatting easier -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- This is where i got the icons so i can use for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fonts I borrowes from google -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <!--/////////////////////////////////////////////////////////////////////-->
+    <!--//////////// CUSTOM STYLES - BRANDING FOR AURA WEBSITE ///////////-->
+    <!--/////////////////////////////////////////////////////////////////////-->
+    <style>
+        /*///// ROOT VARIABLES - Colors I keep reusing /////*/
+        :root {
+            --glass-background: rgba(255, 255, 255, 0.05);        /* transparent to achieve that glass effect */
+            --glass-border: rgba(255, 255, 255, 0.12);    /* same but more visible than the other one */
+        }
+
+        /*///// BODY STYLING - this contains all the fonts and sizings  /////*/
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;  /* The main font for my website */
+            background-color: #020617;                     /* i STARTED WITH dark blue almost black */
+            color: #f8fafc;                                /* in contrast i used white for visibility */
+            min-height: 100vh;                             /* shows the height of view port */
+            font-size: clamp(14px, 1vw, 18px);            /* Responsive font size */
+        }
+
+        /*///// FONT CLASSES - Special font for headings /////*/
+        .font-display { 
+            font-family: 'Playfair Display', serif;       /* font for title*/
+        }
+
+        /*///// GRADIENTS /////*/
+        .mesh-bg {
+            position: fixed;                               /* Stays in place when scrolling */
+            top: 0; left: 0; width: 100%; height: 100%;   /* Covers entire screen */
+            z-index: -1;                                   /* STAYS AT THE BACK*/
+            background: radial-gradient(circle at 0% 0%, #1e1b4b 0%, transparent 40%),
+                        radial-gradient(circle at 100% 100%, #312e81 0%, transparent 40%),
+                        radial-gradient(circle at 100% 0%, #4c1d95 0%, transparent 40%);
+        }
+
+        /*///// GLASS PANEL EFFECT - USE BLUR TO ACHIEVE FROSTED LOOK /////*/
+        .glass-panel {
+            background: var(--glass-background);                   /* Semi-transparent background */
+            backdrop-filter: blur(24px);                   /* Blurs what's behind it */
+            -webkit-backdrop-filter: blur(24px);           /* I got this from Safari */
+            border: 1px solid var(--glass-border);         /* Subtle border */
+            border-radius: 2.5rem;                         /* Rounded corners */
+        }
+
+        /*///// MAIN LAYOUT GRID - How the 3 columns are arranged /////*/
+        .app-layout {
+            display: grid;                                                      /* Use CSS grid */
+            grid-template-columns: minmax(320px, 22vw) 1fr minmax(320px, 22vw); /* Left sidebar | Middle (flexible) | Right sidebar */
+            gap: 2.5vw;                                                         /* Space between columns */
+            padding: 2.5vw;                                                     /* Padding around edges */
+            max-width: 2400px;                                                  /* Don't get TOO wide on huge screens */
+            margin: 0 auto;                                                     /* Center the layout */
+        }
+
+        /*///////////////////////////////////////////////////////////////////*/
+        /*//////////// RESPONSIVE BREAKPOINTS - Different screen sizes //////*/
+        /*///////////////////////////////////////////////////////////////////*/
+        
+        /*///// EXTRA LARGE SCREENS (1400px+) - Make things bigger /////*/
+        @media (min-width: 1200px) {
+            header h2 { font-size: 5.5rem !important; }    /* Huge greeting text */
+            .todo-item { padding: 1.5rem !important; }     /* More padding on todos */
+            .glass-panel { padding: 3rem !important; }     /* More padding on panels */
+        }
+
+            /*///// MOBILE SCREENS (under 768px) - Stack everything vertically /////*/
+        @media (max-width: 768px) {
+            .app-layout { 
+                display: flex;                             /* Switch from grid to flex */
+                flex-direction: column;                    /* Stack vertically */
+                padding: 1rem;                             /* Tighter padding for phones */
+                gap: 1.25rem;                              /* Smaller gap */
+            }
+            /* Mobile order: Logo > Daily Focus > Main Content > Daily Insight */
+            .side-nav { 
+                order: 1;                                  /* Todos/Daily Focus first */
+                min-height: auto;                          /* Let it be natural height */
+            }
+            .main-content { 
+                order: 2;                                  /* Main journal feed second */
+                padding-left: 0.5rem !important;
+                padding-right: 0.5rem !important;
+            }
+            .side-insight { 
+                display: block !important;                 /* Show daily insight on mobile */
+                order: 3;                                  /* Daily insight third */
+            }
+            header { 
+                margin-bottom: 2rem !important; 
+                margin-top: 1rem !important;
+            }
+            header h2 { 
+                font-size: 2.5rem !important;              /* Much smaller for phones */
+                line-height: 1.1 !important;
+            }
+            .glass-panel { 
+                padding: 1.5rem !important;                /* Less padding in cards */
+            }
+            #journal-feed {
+                padding-right: 0 !important;
+            }
+            /* Smaller floating action button on mobile */
+            .fixed.bottom-6.right-6 {
+                bottom: 1.5rem !important;
+                right: 1.5rem !important;
+                width: 3.5rem !important;
+                height: 3.5rem !important;
+            }
+        }
+        
+        /*///// SMALL PHONES (under 400px) - Extra compact /////*/
+        @media (max-width: 400px) {
+            .app-layout {
+                padding: 0.75rem;
+                gap: 1rem;
+            }
+            header h2 {
+                font-size: 2rem !important;
+            }
+            .glass-panel {
+                padding: 1.25rem !important;
+            }
+            #todo-input {
+                font-size: 0.9rem !important;
+                padding: 0.875rem 1rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-indigo-500/30">
+
+
+    <!--////////////BACKGROUND GRADIENT////////-->
+    <div class="mesh-bg"></div>
+
+    <!--//////////// MAIN APP CONTAINER - The 3-column layout //////////////-->
+    <div class="app-layout">
+        
+        <!--//////////// LEFT SIDEBAR - Daily Focus / Todo List /////////////-->
+        <aside class="side-nav flex flex-col">
+            
+            <!--///// APP LOGO & NAME - Top left branding /////-->
+            <div class="flex items-center gap-6 mb-16 px-4">
+                <!-- The colorful icon box -->
+                <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-2xl shadow-indigo-500/30">
+                    <i class="fa-solid fa-compass-drafting text-white text-3xl"></i>
+                </div>
+                <!-- App name "Aura" -->
+                <h1 class="text-4xl font-display font-bold tracking-tight">Aura</h1>
+            </div>
+
+            <!--///// GLASS PANEL CONTAINING TODO FUNCTIONALITY /////-->
+            <div class="glass-panel p-10">
+                
+                <!--///// SECTION HEADER /////-->
+                <div class="mb-12">
+                    <h2 class="text-[12px] font-bold uppercase tracking-[0.4em] text-white/40">Daily Task</h2>
+                </div>
+
+                <!--///// TODO INPUT BOX - Where you type new tasks /////-->
+                <div class="relative mb-10">
+                    <!-- Text input field -->
+                    <input 
+                        id="todo-input" 
+                        type="text" 
+                        placeholder="Set a task..." 
+                        class="w-full bg-white/5 border border-white/10 rounded-2xl px-8 py-5 text-lg focus:outline-none focus:border-indigo-500/50 transition-all pr-16 text-white">
+                    
+                    <!-- Plus button to add todo (positioned inside input on right) -->
+                    <button 
+                        onclick="addTodo()" 
+                        class="absolute right-3 top-1/2 -translate-y-1/2 w-12 h-12 bg-indigo-500 text-white rounded-xl flex items-center justify-center hover:bg-indigo-400 transition-all shadow-xl">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <!--///// TODO LIST CONTAINER - Where your tasks appear /////-->
+                <div id="todo-list" class="pr-4"></div>
+            </div>
+        </aside>
+
+        <!--/////////////////////////////////////////////////////////////////-->
+        <!--//////////// MIDDLE SECTION - Main Feed / Journal Entries ///////-->
+        <!--/////////////////////////////////////////////////////////////////-->
+        <main class="main-content flex flex-col px-6">
+            
+            <!--///// GREETING HEADER - "Good Morning" + Date + Entry Count /////-->
+            <header class="mb-16 mt-6">
+                <!-- Dynamic greeting (changes based on time of day) -->
+                <h2 id="display-greeting" class="text-7xl md:text-8xl font-display font-bold mb-6 tracking-tight leading-[0.9]">Welcome</h2>
+                
+                <!-- Date and Entry Count display -->
+                <div class="flex items-center gap-5 text-indigo-400/80">
+                    <i class="fa-solid fa-calendar-day text-lg"></i>
+                    <p id="display-date" class="text-[13px] font-bold uppercase tracking-[0.5em] text-white/30">LOADING DATE...</p>
+                    <span class="text-white/20">•</span>
+                    <p id="entry-count" class="text-[13px] font-bold uppercase tracking-[0.5em] text-white/30">0 ENTRIES</p>
+                </div>
+            </header>
+
+            <!--///// JOURNAL FEED - Where your reflection entries show up /////-->
+            <div id="journal-feed" class="flex-1 pr-8"></div>
+        </main>
+
+        <!--/////////////////////////////////////////////////////////////////-->
+        <!--//////////// RIGHT SIDEBAR - Daily Insight Quote ////////////////-->
+        <!--/////////////////////////////////////////////////////////////////-->
+        <aside class="side-insight flex flex-col mt-[7.5rem]">
+            <div class="glass-panel p-12 flex flex-col justify-center text-center relative overflow-hidden group">
+                
+                <!--///// SUBTLE ANIMATED BACKGROUND /////-->
+                <div class="absolute inset-0 bg-indigo-500/5 animate-pulse"></div>
+                
+                <!--///// SECTION TITLE /////-->
+                <h3 class="text-[12px] font-bold uppercase tracking-[0.4em] text-white/40 mb-16 relative z-10">Daily Insight</h3>
+                
+                <!--///// INSPIRATIONAL QUOTE /////-->
+                <div class="relative z-10 mb-12">
+                    <i class="fa-solid fa-quote-left text-5xl text-indigo-500/20 mb-8 block"></i>
+                    <p class="text-3xl font-light italic text-white/80 leading-snug">"Their icy blast are refreshing and restorative. They tell you the worst. And having heard the worst you feel less bad."</p>
+                </div>
+                
+                <!--///// QUOTE ATTRIBUTION /////-->
+                <div class="pt-10 border-t border-white/5 relative z-10">
+                    <p class="text-[11px] font-bold uppercase tracking-widest text-indigo-400 mb-2">Blake Morrison</p>
+
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!--/////////////////////////////////////////////////////////////////////-->
+    <!--//////////// FLOATING ACTION BUTTON - Bottom right corner ///////////-->
+    <!--/////////////////////////////////////////////////////////////////////-->
+    <!-- Smaller white button that opens the "New Reflection" modal -->
+    <button 
+        onclick="openModal()" 
+        class="fixed bottom-8 right-8 w-16 h-16 bg-white text-indigo-950 rounded-full shadow-[0_20px_60px_-15px_rgba(255,255,255,0.3)] flex items-center justify-center text-2xl hover:scale-110 hover:rotate-90 transition-all z-40">
+        <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <!--/////////////////////////////////////////////////////////////////////-->
+    <!--//////////// MODAL POPUP - Form to create new journal entry /////////-->
+    <!--/////////////////////////////////////////////////////////////////////-->
+    <!-- This is hidden by default (class "hidden"), shows when you click the + button -->
+    <div id="modal" onclick="closeModalOnBackdrop(event)" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-3xl hidden p-6 overflow-y-auto">
+        
+        <!--///// MODAL CARD /////-->
+        <!-- Added my-8 for top/bottom margin when scrolling -->
+        <!-- onclick="event.stopPropagation()" prevents closing when clicking inside the form -->
+        <!-- Made much smaller: 550px wide and less padding for compact size -->
+        <div onclick="event.stopPropagation()" class="bg-[#0a0a0c] w-full max-w-[550px] rounded-[40px] p-8 border border-white/10 shadow-3xl relative my-8">
+            
+            <!--///// CLOSE BUTTON - X in top right (now more visible!) /////-->
+            <button 
+                onclick="closeModal()" 
+                class="absolute top-4 right-4 text-white/40 hover:text-white hover:bg-white/10 transition-all p-2 rounded-xl z-10">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </button>
+            
+            <!--///// MODAL TITLE /////-->
+            <h2 class="text-3xl font-display font-bold mb-6 tracking-tight pr-10">Add Entry</h2>
+            
+            <!--///// FORM TO CREATE NEW JOURNAL ENTRY /////-->
+            <form id="entry-form" onsubmit="saveEntry(event)" class="space-y-6">
+                
+                <!--///// TITLE INPUT /////-->
+                <div class="space-y-2">
+                    <label class="text-[11px] font-bold uppercase tracking-widest text-white/20 ml-3">Title</label>
+                    <input 
+                        id="e-title" 
+                        name="e-title" 
+                        type="text" 
+                        required 
+                        class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-indigo-500/50 text-lg text-white">
+                </div>
+                
+                <!--///// IMAGE URL INPUT (optional) /////-->
+                <div class="space-y-2">
+                    <label class="text-[11px] font-bold uppercase tracking-widest text-white/20 ml-3">Visual Attachment (URL)</label>
+                    <input 
+                        id="e-image" 
+                        name="e-image" 
+                        type="url" 
+                        placeholder="https://pinterest.com/" 
+                        class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-indigo-500/50 text-white">
+                </div>
+                
+                <!--///// JOURNAL TEXT INPUT /////-->
+                <div class="space-y-2">
+                    <label class="text-[11px] font-bold uppercase tracking-widest text-white/20 ml-3">start writing..</label>
+                    <textarea 
+                        id="e-text" 
+                        name="e-text" 
+                        rows="4" 
+                        required 
+                        class="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-indigo-500/50 resize-none text-lg text-white"></textarea>
+                </div>
+                
+                <!--///// SUBMIT BUTTON /////-->
+                <button 
+                    type="submit" 
+                    class="w-full py-5 bg-white text-indigo-950 font-bold rounded-3xl hover:bg-indigo-50 transition-all mt-4 text-xl shadow-2xl">
+                    Done
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!--/////////////////////////////////////////////////////////////////////-->
+    <!--//////////// DELETE CONFIRMATION MODAL - THIS WAS MISSING! //////////-->
+    <!--/////////////////////////////////////////////////////////////////////-->
+    <!-- This modal appears when you try to delete a journal entry -->
+    <div id="delete-confirm-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-3xl hidden p-6">
+        <div class="bg-[#0a0a0c] w-full max-w-[450px] rounded-[40px] p-10 border border-white/10 shadow-3xl relative">
+            
+            <!--///// WARNING ICON /////-->
+            <div class="w-16 h-16 bg-rose-500/10 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                <i class="fa-solid fa-triangle-exclamation text-rose-500 text-2xl"></i>
+            </div>
+            
+            <!--///// CONFIRMATION TEXT /////-->
+            <h2 class="text-2xl font-display font-bold mb-4 text-center">Delete Entry?</h2>
+            <p class="text-white/50 text-center mb-8 leading-relaxed">This entry will be permanently removed. This action cannot be undone.</p>
+            
+            <!--///// ACTION BUTTONS /////-->
+            <div class="flex gap-4">
+                <button 
+                    onclick="cancelDelete()" 
+                    class="flex-1 py-4 bg-white/5 border border-white/10 text-white font-semibold rounded-2xl hover:bg-white/10 transition-all">
+                    Cancel
+                </button>
+                <button 
+                    onclick="confirmDelete()" 
+                    class="flex-1 py-4 bg-rose-500 text-white font-semibold rounded-2xl hover:bg-rose-600 transition-all">
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!--/////////////////////////////////////////////////////////////////////-->
+    <!--//////////// FOOTER - Bottom of page ////////////////////////////////-->
+    <!--/////////////////////////////////////////////////////////////////////-->
+    <footer class="glass-panel mx-[2.5vw] mb-[2.5vw] p-8 text-center">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+            
+            
+            <!--///// CENTER - Copyright /////-->
+            <div class="text-white/40 text-sm">
+                <p>© 2026 Aura. For Educational Purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+
+    <!--/////////////////////////////////////////////////////////////////////-->
+    <!--//////////// JAVASCRIPT FILE - All the interactive functionality ////-->
+    <!--/////////////////////////////////////////////////////////////////////-->
+    <!-- This connects to your script.js file where the magic happens -->
+    <!-- ***YOUR TODO AND JOURNAL LOGIC LIVES IN SCRIPT.JS*** -->
+    <script src="script.js"></script>
+</body>
+</html>
